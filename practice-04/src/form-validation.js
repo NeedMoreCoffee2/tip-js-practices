@@ -105,3 +105,8 @@ export function validateTaskDraft(draft, tasks, editingId = null) {
   else return { ok: true, value: { id: id, title: title, priority: priority } };
   //throw new Error("Не реализовано: validateTaskDraft");
 }
+
+const draft = {id: "20", title: "   ", priority: "high"}
+const tasks = [];
+
+console.log(validateTaskDraft(draft, tasks));
