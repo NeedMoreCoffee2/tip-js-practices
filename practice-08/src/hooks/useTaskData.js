@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+let k = 1;
+
 export function useTaskData({ api, filters }) {
   const [snapshot, setSnapshot] = useState({ tasks: [], categories: [], meta: { total: 0 } });
   const [status, setStatus] = useState('loading');
@@ -10,6 +12,8 @@ export function useTaskData({ api, filters }) {
   const mutationRef = useRef(null);
   const mountedRef = useRef(false);
   const { q, completed, priority, categoryId } = filters;
+
+  console.log(status, snapshot.tasks.length); // временный вывод в консоль
 
   useEffect(() => {
     mountedRef.current = true;
